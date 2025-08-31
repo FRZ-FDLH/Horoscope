@@ -4,11 +4,11 @@ const modalTitle = document.getElementById("modal-title");
 const modalBody = document.querySelector("#modal-body");
 const closeBtn = document.querySelector(".close");
 
-const desc = {
-    card1: "testing",
-    card2: "testing"
+// const desc = {
+//     card1: "testing",
+//     card2: "testing"
     
-};
+// };
 
 // daftar ramalan PER card
 const horoscopes = {
@@ -78,13 +78,13 @@ buttons.forEach((button) => {
   button.addEventListener("click", () => {
     const btnClass = button.classList[0]; 
     const pilihan = horoscopes[btnClass]; 
-      const deskripsi = desc[btnClass] || "";
+      // const deskripsi = desc[btnClass] || "";
 
     if (pilihan) {
       const rand = Math.floor(Math.random() * pilihan.length);
       modalTitle.textContent = button.textContent;
       modalBody.textContent = pilihan[rand];
-      modalBody.innerHTML = deskripsi + "<br>" + pilihan[rand]; 
+      modalBody.innerHTML = pilihan[rand]; 
       modal.style.display = "block";
     } else {
       modalTitle.textContent = button.textContent;
@@ -94,7 +94,6 @@ buttons.forEach((button) => {
   });
 });
 
-// close modal
 closeBtn.addEventListener("click", () => {
   modal.style.display = "none";
 });
